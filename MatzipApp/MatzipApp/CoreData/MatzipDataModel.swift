@@ -53,6 +53,7 @@ extension CoreDataStack {
             createInteger16Attribute("priceRangeRawValue"),
             createStringAttribute("restaurantDescription", isOptional: true),
             createBinaryDataAttribute("imageURLsData", isOptional: true),
+            createBinaryDataAttribute("openingHoursData", isOptional: true),
             createBooleanAttribute("isFavorite"),
             createDateAttribute("createdAt", isOptional: true),
             createDateAttribute("updatedAt", isOptional: true)

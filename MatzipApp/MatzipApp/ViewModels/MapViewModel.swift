@@ -105,7 +105,15 @@ class MapViewModel: ObservableObject {
                 rating: 4.8,
                 reviewCount: 234,
                 priceRange: .high,
-                openingHours: nil,
+                openingHours: OpeningHours(
+                    monday: OpeningHours.DayHours(openTime: "11:00", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    tuesday: OpeningHours.DayHours(openTime: "11:00", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    wednesday: OpeningHours.DayHours(openTime: "11:00", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    thursday: OpeningHours.DayHours(openTime: "11:00", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    friday: OpeningHours.DayHours(openTime: "11:00", closeTime: "22:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    saturday: OpeningHours.DayHours(openTime: "11:00", closeTime: "22:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    sunday: OpeningHours.DayHours(openTime: "12:00", closeTime: "20:00", isOpen: true, breakTime: nil)
+                ),
                 description: "경복궁 근처의 전통 한정식 맛집",
                 imageURLs: [],
                 isFavorite: false
@@ -120,7 +128,7 @@ class MapViewModel: ObservableObject {
                 rating: 4.5,
                 reviewCount: 567,
                 priceRange: .low,
-                openingHours: nil,
+                openingHours: generateStandardOpeningHours(openTime: "10:00", closeTime: "20:00", closedDay: 7),
                 description: "명동의 유명한 칼국수 전문점",
                 imageURLs: [],
                 isFavorite: true
@@ -135,7 +143,7 @@ class MapViewModel: ObservableObject {
                 rating: 4.6,
                 reviewCount: 189,
                 priceRange: .medium,
-                openingHours: nil,
+                openingHours: generateStandardOpeningHours(openTime: "11:30", closeTime: "22:00", closedDay: 2),
                 description: "정통 이탈리안 요리 전문점",
                 imageURLs: [],
                 isFavorite: false
@@ -150,7 +158,7 @@ class MapViewModel: ObservableObject {
                 rating: 4.3,
                 reviewCount: 298,
                 priceRange: .medium,
-                openingHours: nil,
+                openingHours: generateStandardOpeningHours(openTime: "12:00", closeTime: "24:00"),
                 description: "홍대 젊은이들이 사랑하는 파스타 맛집",
                 imageURLs: [],
                 isFavorite: false
@@ -165,7 +173,7 @@ class MapViewModel: ObservableObject {
                 rating: 4.4,
                 reviewCount: 156,
                 priceRange: .medium,
-                openingHours: nil,
+                openingHours: generateStandardOpeningHours(openTime: "17:00", closeTime: "23:00", closedDay: 1),
                 description: "신선한 회와 초밥을 제공하는 일식당",
                 imageURLs: [],
                 isFavorite: true
@@ -180,11 +188,30 @@ class MapViewModel: ObservableObject {
                 rating: 4.2,
                 reviewCount: 134,
                 priceRange: .medium,
-                openingHours: nil,
+                openingHours: generateStandardOpeningHours(openTime: "11:00", closeTime: "02:00"),
                 description: "정통 멕시칸 타코와 부리또",
                 imageURLs: [],
                 isFavorite: false
             )
         ]
+    }
+    
+    private func generateStandardOpeningHours(openTime: String, closeTime: String, closedDay: Int? = nil) -> OpeningHours {
+        func createDayHours(day: Int) -> OpeningHours.DayHours? {
+            if let closedDay = closedDay, day == closedDay {
+                return OpeningHours.DayHours(openTime: "", closeTime: "", isOpen: false, breakTime: nil)
+            }
+            return OpeningHours.DayHours(openTime: openTime, closeTime: closeTime, isOpen: true, breakTime: nil)
+        }
+        
+        return OpeningHours(
+            monday: createDayHours(day: 2),
+            tuesday: createDayHours(day: 3),
+            wednesday: createDayHours(day: 4),
+            thursday: createDayHours(day: 5),
+            friday: createDayHours(day: 6),
+            saturday: createDayHours(day: 7),
+            sunday: createDayHours(day: 1)
+        )
     }
 }

@@ -169,11 +169,43 @@ class SearchViewModel: ObservableObject {
                 rating: Double.random(in: 3.0...5.0),
                 reviewCount: Int.random(in: 5...300),
                 priceRange: PriceRange.allCases.randomElement()!,
-                openingHours: nil,
+                openingHours: generateRandomOpeningHours(),
                 description: "\(category.rawValue) 전문점입니다.",
                 imageURLs: [],
                 isFavorite: Bool.random()
             )
         }
+    }
+    
+    private func generateRandomOpeningHours() -> OpeningHours {
+        let openTimes = ["09:00", "10:00", "11:00", "11:30", "12:00"]
+        let closeTimes = ["20:00", "21:00", "22:00", "23:00", "24:00"]
+        let closedDays = [nil, 1, 2, 7] // nil (매일 운영), Sunday, Monday, Saturday
+        
+        let openTime = openTimes.randomElement()!
+        let closeTime = closeTimes.randomElement()!
+        let closedDay = closedDays.randomElement()!
+        
+        func createDayHours(day: Int) -> OpeningHours.DayHours? {
+            if let closedDay = closedDay, day == closedDay {
+                return OpeningHours.DayHours(openTime: "", closeTime: "", isOpen: false, breakTime: nil)
+            }
+            
+            // 랜덤하게 브레이크 타임 추가 (20% 확률)
+            let hasBreakTime = Double.random(in: 0...1) < 0.2
+            let breakTime = hasBreakTime ? OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00") : nil
+            
+            return OpeningHours.DayHours(openTime: openTime, closeTime: closeTime, isOpen: true, breakTime: breakTime)
+        }
+        
+        return OpeningHours(
+            monday: createDayHours(day: 2),
+            tuesday: createDayHours(day: 3),
+            wednesday: createDayHours(day: 4),
+            thursday: createDayHours(day: 5),
+            friday: createDayHours(day: 6),
+            saturday: createDayHours(day: 7),
+            sunday: createDayHours(day: 1)
+        )
     }
 }

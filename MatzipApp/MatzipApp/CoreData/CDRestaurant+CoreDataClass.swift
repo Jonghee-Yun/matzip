@@ -26,6 +26,7 @@ public class CDRestaurant: NSManagedObject {
         self.priceRangeRawValue = Int16(restaurant.priceRange.rawValue)
         self.restaurantDescription = restaurant.description
         self.imageURLsData = encodeImageURLs(restaurant.imageURLs)
+        self.openingHoursData = encodeOpeningHours(restaurant.openingHours)
         self.isFavorite = restaurant.isFavorite
         self.createdAt = Date()
         self.updatedAt = Date()
@@ -44,7 +45,7 @@ public class CDRestaurant: NSManagedObject {
             rating: rating,
             reviewCount: Int(reviewCount),
             priceRange: PriceRange(rawValue: Int(priceRangeRawValue)) ?? .medium,
-            openingHours: nil, // TODO: OpeningHours 구현 시 추가
+            openingHours: decodeOpeningHours(openingHoursData),
             description: restaurantDescription ?? "",
             imageURLs: decodeImageURLs(imageURLsData),
             isFavorite: isFavorite
@@ -60,6 +61,16 @@ public class CDRestaurant: NSManagedObject {
     private func decodeImageURLs(_ data: Data?) -> [String] {
         guard let data = data else { return [] }
         return (try? JSONDecoder().decode([String].self, from: data)) ?? []
+    }
+    
+    private func encodeOpeningHours(_ openingHours: OpeningHours?) -> Data? {
+        guard let openingHours = openingHours else { return nil }
+        return try? JSONEncoder().encode(openingHours)
+    }
+    
+    private func decodeOpeningHours(_ data: Data?) -> OpeningHours? {
+        guard let data = data else { return nil }
+        return try? JSONDecoder().decode(OpeningHours.self, from: data)
     }
 }
 
@@ -83,6 +94,7 @@ extension CDRestaurant {
     @NSManaged public var priceRangeRawValue: Int16
     @NSManaged public var restaurantDescription: String?
     @NSManaged public var imageURLsData: Data?
+    @NSManaged public var openingHoursData: Data?
     @NSManaged public var isFavorite: Bool
     @NSManaged public var createdAt: Date?
     @NSManaged public var updatedAt: Date?

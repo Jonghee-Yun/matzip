@@ -315,7 +315,15 @@ class CoreDataService: ObservableObject {
                 rating: 4.2,
                 reviewCount: 1245,
                 priceRange: .low,
-                openingHours: nil,
+                openingHours: OpeningHours(
+                    monday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    tuesday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    wednesday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    thursday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    friday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    saturday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil),
+                    sunday: OpeningHours.DayHours(openTime: "10:00", closeTime: "21:30", isOpen: true, breakTime: nil)
+                ),
                 description: "60년 전통의 명동 대표 만두집",
                 imageURLs: [],
                 isFavorite: false
@@ -330,7 +338,15 @@ class CoreDataService: ObservableObject {
                 rating: 4.4,
                 reviewCount: 856,
                 priceRange: .low,
-                openingHours: nil,
+                openingHours: OpeningHours(
+                    monday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    tuesday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    wednesday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    thursday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    friday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    saturday: OpeningHours.DayHours(openTime: "11:30", closeTime: "21:00", isOpen: true, breakTime: OpeningHours.DayHours.BreakTime(start: "15:00", end: "17:00")),
+                    sunday: OpeningHours.DayHours(openTime: "", closeTime: "", isOpen: false, breakTime: nil)
+                ),
                 description: "을지로 숨은 평양냉면 맛집",
                 imageURLs: [],
                 isFavorite: false
@@ -345,7 +361,15 @@ class CoreDataService: ObservableObject {
                 rating: 4.7,
                 reviewCount: 324,
                 priceRange: .high,
-                openingHours: nil,
+                openingHours: OpeningHours(
+                    monday: OpeningHours.DayHours(openTime: "", closeTime: "", isOpen: false, breakTime: nil),
+                    tuesday: OpeningHours.DayHours(openTime: "17:00", closeTime: "23:00", isOpen: true, breakTime: nil),
+                    wednesday: OpeningHours.DayHours(openTime: "17:00", closeTime: "23:00", isOpen: true, breakTime: nil),
+                    thursday: OpeningHours.DayHours(openTime: "17:00", closeTime: "23:00", isOpen: true, breakTime: nil),
+                    friday: OpeningHours.DayHours(openTime: "17:00", closeTime: "23:00", isOpen: true, breakTime: nil),
+                    saturday: OpeningHours.DayHours(openTime: "17:00", closeTime: "23:00", isOpen: true, breakTime: nil),
+                    sunday: OpeningHours.DayHours(openTime: "17:00", closeTime: "22:00", isOpen: true, breakTime: nil)
+                ),
                 description: "신사동 프리미엄 스시 오마카세",
                 imageURLs: [],
                 isFavorite: true

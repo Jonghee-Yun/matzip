@@ -107,9 +107,43 @@ struct OpeningHours: Codable, Equatable {
     let sunday: DayHours?
     
     struct DayHours: Codable, Equatable {
-        let open: Date
-        let close: Date
+        let openTime: String // "09:00" format
+        let closeTime: String // "21:00" format
         let isOpen: Bool
+        let breakTime: BreakTime?
+        
+        struct BreakTime: Codable, Equatable {
+            let start: String // "14:30" format
+            let end: String // "17:00" format
+        }
+        
+        var displayText: String {
+            guard isOpen else { return "휴무" }
+            
+            if let breakTime = breakTime {
+                return "\(openTime) - \(breakTime.start), \(breakTime.end) - \(closeTime)"
+            } else {
+                return "\(openTime) - \(closeTime)"
+            }
+        }
+        
+        func isCurrentlyOpen() -> Bool {
+            guard isOpen else { return false }
+            
+            let now = Date()
+            let formatter = DateFormatter()
+            formatter.dateFormat = "HH:mm"
+            let currentTime = formatter.string(from: now)
+            
+            // Check if currently in break time
+            if let breakTime = breakTime {
+                if currentTime >= breakTime.start && currentTime < breakTime.end {
+                    return false
+                }
+            }
+            
+            return currentTime >= openTime && currentTime < closeTime
+        }
     }
     
     func todayHours() -> DayHours? {
@@ -126,6 +160,47 @@ struct OpeningHours: Codable, Equatable {
         case 7: return saturday
         default: return nil
         }
+    }
+    
+    func hoursForDay(_ weekday: Int) -> DayHours? {
+        switch weekday {
+        case 1: return sunday
+        case 2: return monday
+        case 3: return tuesday
+        case 4: return wednesday
+        case 5: return thursday
+        case 6: return friday
+        case 7: return saturday
+        default: return nil
+        }
+    }
+    
+    var isCurrentlyOpen: Bool {
+        return todayHours()?.isCurrentlyOpen() ?? false
+    }
+    
+    var todayStatus: String {
+        guard let todayHours = todayHours() else { return "영업시간 정보 없음" }
+        
+        if todayHours.isCurrentlyOpen() {
+            return "영업중 - \(todayHours.closeTime)까지"
+        } else if todayHours.isOpen {
+            return "영업종료 - 내일 \(todayHours.openTime)부터"
+        } else {
+            return "휴무"
+        }
+    }
+    
+    var weeklySchedule: [(day: String, hours: DayHours?)] {
+        return [
+            ("월", monday),
+            ("화", tuesday),
+            ("수", wednesday),
+            ("목", thursday),
+            ("금", friday),
+            ("토", saturday),
+            ("일", sunday)
+        ]
     }
 }
 

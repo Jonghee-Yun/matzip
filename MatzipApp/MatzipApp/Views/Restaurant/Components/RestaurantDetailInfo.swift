@@ -42,15 +42,7 @@ struct RestaurantDetailInfo: View {
             return "운영시간 정보 없음"
         }
         
-        if todayHours.isOpen {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "HH:mm"
-            let openTime = formatter.string(from: todayHours.open)
-            let closeTime = formatter.string(from: todayHours.close)
-            return "\(openTime) - \(closeTime)"
-        } else {
-            return "휴무"
-        }
+        return todayHours.displayText
     }
 }
 
